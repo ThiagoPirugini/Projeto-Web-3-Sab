@@ -1,31 +1,102 @@
-.App {
-  text-align: center;
+* {
+  box-sizing: border-box;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
+body {
+  margin: 0;
   min-height: 100vh;
+  background: radial-gradient(circle at top left, #ffe15a 0%, transparent 35%),
+    radial-gradient(circle at top right, rgba(255, 100, 0, 0.4) 0%, transparent 30%),
+    #120b11;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #f6f3ee;
+}
+
+header {
   display: flex;
-  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: min(1378px, 100%);
+  max-width: 1378px;
+  height: 87px;
+  margin: 15px auto 0;
+  padding: 0 1.4rem;
+  background: linear-gradient(90deg, #E4D71C 0%, #FF7700 51.45%);
+  box-shadow: 0px 4px 15px 5px rgba(0, 0, 0, 0.25);
+  border-radius: 20px;
+  position: relative;
+  z-index: 10;
+}
+
+header h1 {
+  margin: 0;
+  font-size: clamp(1.25rem, 2vw, 1.65rem);
+  font-weight: 900;
+  letter-spacing: 0.18rem;
+  text-transform: uppercase;
+  color: #1f1a05;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+header h1::after {
+  content: 'Quiz';
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.25rem;
+  color: rgba(31, 26, 5, 0.8);
+}
+
+header > div {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+header button {
+  border: none;
+  width: 180px;
+  height: 60px;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  flex: none;
+  order: 0;
+  flex-grow: 0;
+  position: relative;
+  background: #FFCD05;
+  border-radius: 10px;
+  font-family: 'Instrument Sans', sans-serif;
+  font-style: normal;
+  font-weight: 500;
+  font-size: 32px;
+  line-height: 39px;
+  text-align: center;
+  color: #000000;
+  cursor: pointer;
+  transition: transform 180ms ease, box-shadow 180ms ease, filter 180ms ease, order 180ms ease;
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.16);
 }
 
-.App-link {
-  color: #61dafb;
+header button:hover {
+  transform: translateY(-2px);
+  order: 2;
+  background: #DB3510;
+  color: #FFFFFF;
+}
+
+@media (max-width: 720px) {
+  header {
+    flex-wrap: wrap;
+    justify-content: center;
+    text-align: center;
+  }
+
+  header > div {
+    width: 100%;
+    justify-content: center;
+  }
 }
 
 @keyframes App-logo-spin {

@@ -1,25 +1,36 @@
-import logo from './logo.svg';
+import React from 'react';
+import {BrowserRouter, Routes, Route, Link} from "react-router-dom";
+import Quiz from "./Quiz";
+import Admin from "./Admin";
+import Home from './Home';
 import './App.css';
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
+    //ativa o sistema de rotas
+    <BrowserRouter>
+        {/*Menu*/}
+        <header>
+            <h1>Quiz Game</h1>
+            <div>
+                {/*Link da página inicial */}
+                <Link to="/"><button>Home</button></Link>
+                <Link to="/Jogar"><button>Jogar</button></Link>
+                <Link to="/admin"><button>Admin</button></Link>
+            </div>
+        </header>
+        <Routes>
+            {/*Página Inicial*/}
+            <Route path='/' element={<Home/>} />
+
+            {/*Página Jogar*/}
+            <Route path='/Jogar' element={<Quiz/>} />
+
+            {/*Página do Admin*/}
+            <Route path='/admin' element={<Admin/>}></Route>
+        </Routes>
+    </BrowserRouter>
+  )
 }
 
-export default App;
+export default App
